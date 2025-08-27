@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>했어 - 오늘 내가 해낸 일 기록장</title>
+    <meta name="description" content="해야 할 일 대신, 해낸 일을 기록하며 성취감을 느끼는 앱">
+    <meta name="keywords" content="성취, 기록, 일기, 생산성, 할일">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 내비게이션 -->
+        <nav class="nav">
+            <div class="nav-item active" data-screen="main">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>오늘</span>
+            </div>
+            <div class="nav-item" data-screen="calendar">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2"/>
+                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2"/>
+                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>월별보기</span>
+            </div>
+            <div class="nav-item" data-screen="search">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="21 21l-4.35-4.35" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>검색</span>
+            </div>
+        </nav>
+
+        <!-- 메인 화면 -->
+        <div class="screen main-screen active">
+            <header class="header">
+                <h1 class="date-title" id="today-date"></h1>
+                <p class="positive-message" id="positive-message"></p>
+            </header>
+
+            <main class="main-content">
+                <div class="achievements-container" id="achievements-container">
+                    <div class="empty-state" id="empty-state">
+                        <div class="empty-icon">😊</div>
+                        <p>오늘 해낸 멋진 일들을 기록해 보세요!</p>
+                        <span class="empty-subtitle">사소한 것도 좋아요</span>
+                    </div>
+                    <ul class="achievements-list" id="achievements-list"></ul>
+                </div>
+            </main>
+
+            <button class="fab" id="add-btn" title="기록 추가">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 캘린더 화면 -->
+        <div class="screen calendar-screen">
+            <header class="header">
+                <div class="calendar-nav">
+                    <button class="calendar-nav-btn" id="prev-month">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polyline points="15,18 9,12 15,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <h1 class="calendar-title" id="calendar-title">2025년 8월</h1>
+                    <button class="calendar-nav-btn" id="next-month">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polyline points="9,18 15,12 9,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <main class="calendar-content">
+                <div class="calendar" id="calendar"></div>
+                <div class="selected-day-info" id="selected-day-info">
+                    <h3 id="selected-day-title">날짜를 선택해주세요</h3>
+                    <ul class="selected-day-list" id="selected-day-list"></ul>
+                </div>
+            </main>
+        </div>
+
+        <!-- 검색 화면 -->
+        <div class="screen search-screen">
+            <header class="header">
+                <h1 class="search-title">나의 기록 찾기</h1>
+            </header>
+
+            <main class="search-content">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="어떤 기록을 찾고 계세요?" autocomplete="off">
+                    <button class="search-btn" id="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="21 21l-4.35-4.35" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="search-results" id="search-results">
+                    <div class="search-empty" id="search-empty">
+                        <div class="search-empty-icon">🔍</div>
+                        <p>검색어를 입력해보세요</p>
+                        <span>과거의 멋진 기록들을 찾아보세요</span>
+                    </div>
+                    <ul class="search-list" id="search-list"></ul>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 모달 -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="add-modal">
+            <div class="modal-header">
+                <h2>오늘도 해냄! ✨</h2>
+                <button class="modal-close" id="modal-close">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <textarea id="achievement-input" placeholder="오늘 해낸 일을 자유롭게 써보세요!" maxlength="200"></textarea>
+                <div class="character-count">
+                    <span id="char-count">0</span>/200
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="cancel-btn">취소</button>
+                <button class="btn-save" id="save-btn">저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
